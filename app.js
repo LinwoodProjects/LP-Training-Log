@@ -2,7 +2,7 @@
 const $=s=>document.querySelector(s);
 const app=$('#app'), modal=$('#modal'), modalContent=$('#modal-content');
 const KEY='training-log-v01', DB='training-log-db'; // Preserve v0.1 browser data.
-const VERSION='0.2.1'; let monthOffset=0, selectedDate=null, routineDraft=null;
+const VERSION='0.2.2'; let monthOffset=0, selectedDate=null, routineDraft=null;
 const uid=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clone=x=>JSON.parse(JSON.stringify(x));
@@ -47,7 +47,7 @@ function persist(){
 async function boot(){
  try{db=await openDB();state=await dbGet();}catch(err){db=null;persistence='localStorage';try{state=JSON.parse(localStorage.getItem(KEY));}catch{}}
  if(!state){state=initial();await persist();}
- render();const splash=$('#splash');if(splash){setTimeout(()=>{splash.hidden=true;},450);}if('serviceWorker'in navigator && location.protocol!=='file:') navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('Offline unavailable',e));
+ render();const splash=$('#splash');if(splash){setTimeout(()=>{splash.hidden=true;},1200);}if('serviceWorker'in navigator && location.protocol!=='file:') navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('Offline unavailable',e));
 }
 function toast(msg){const el=$('#toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),3600);}
 function go(t){tab=t;render();window.scrollTo(0,0);}
@@ -64,10 +64,10 @@ function weekStats(){
 function chart(points,format=fmt){const max=Math.max(1,...points.map(p=>p.value));return `<div class="chart" role="img" aria-label="${esc(points.map(p=>p.label+': '+format(p.value)).join(', '))}">${points.map(p=>`<div class="chart-item"><span class="chart-value">${format(p.value)}</span><div class="chart-bar" style="height:${Math.max(2,p.value/max*77)}%"></div></div>`).join('')}</div><div class="chart-labels">${points.map(p=>`<span>${esc(p.label)}</span>`).join('')}</div>`;}
 function home(){
  const last=sortedHistory()[0], next=state.routines[(state.routines.findIndex(r=>r.id===last?.routineId)+1)%state.routines.length];
- return `<p class="eyebrow">${new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}</p><h1>Base</h1>${demoBanner()}${weekStats()}
+ return `<p class="eyebrow">${new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}</p><h1 class="home-tagline">Embrace the Pain</h1>${demoBanner()}${weekStats()}
  ${state.active?`<div class="card hero"><p class="eyebrow">Workout in progress</p><h2>${esc(state.active.name)}</h2><p class="sub">${count(state.active)} sets completed</p><button class="primary" data-tab="train">Resume workout</button></div>`:next?`<div class="card hero"><p class="eyebrow">Suggested next session</p><div class="row"><div><h2>${esc(next.name)}</h2><p class="sub">${next.exercises.length} exercises · ${next.exercises.reduce((a,e)=>a+e.sets,0)} sets</p></div></div><button class="primary" data-action="start" data-id="${esc(next.id)}">Start workout</button></div>`:''}
  <div class="section-head"><h2>My routines</h2><button class="text-btn" data-action="new-routine">+ New</button></div>${state.routines.map(routineTile).join('')}
- <p class="footer-note">LP.TRN.001 / VER 0.2.1 / LOCAL DATA</p>`;
+ <p class="footer-note">LP.TRN.001 / VER 0.2.2 / LOCAL DATA</p>`;
 }
 function startRoutine(id){
  if(state.active){modal.close();go('train');toast('Resume or finish your current workout first.');return;}
@@ -139,7 +139,7 @@ function drawRoutineDraft(){
  const ordered=[],seen=new Set();for(const e of newR.exercises){if(!e.group)ordered.push(e);else if(!seen.has(e.group)){seen.add(e.group);ordered.push(...newR.exercises.filter(x=>x.group===e.group));}}newR.exercises=ordered;
  if(newR.id)state.routines=state.routines.map(x=>x.id===newR.id?newR:x);else{newR.id=uid();state.routines.push(newR);}persist();modal.close();render();toast('Routine saved');};
 }
-function settings(){showModal(`<h2>Settings</h2><p class="settings-note">LP.TRN.001 / VER 0.2.1 · ${esc(persistence)} storage. Your workout records remain in this browser. No account or cloud sync.</p><label for="rest-seconds">Default rest (seconds)</label><input id="rest-seconds" type="number" min="15" max="600" step="15" value="${state.restSeconds}"><div class="stack"><button class="primary" data-action="save-settings">Save settings</button><button class="secondary" data-action="library">Exercise library</button><button class="secondary" data-action="backup">Export JSON backup</button><button class="secondary" data-action="restore">Restore JSON backup</button><button class="secondary" data-action="csv">Export CSV</button>${state.history.some(w=>w.example)?'<button class="secondary" data-action="clear-demo">Remove example history</button>':''}<button class="secondary" data-action="close">Close</button></div><p class="small-link">Back up regularly. Clearing browser data or changing devices can remove your records.</p>`);}
+function settings(){showModal(`<h2>Settings</h2><p class="settings-note">LP.TRN.001 / VER 0.2.2 · ${esc(persistence)} storage. Your workout records remain in this browser. No account or cloud sync.</p><label for="rest-seconds">Default rest (seconds)</label><input id="rest-seconds" type="number" min="15" max="600" step="15" value="${state.restSeconds}"><div class="stack"><button class="primary" data-action="save-settings">Save settings</button><button class="secondary" data-action="library">Exercise library</button><button class="secondary" data-action="backup">Export JSON backup</button><button class="secondary" data-action="restore">Restore JSON backup</button><button class="secondary" data-action="csv">Export CSV</button>${state.history.some(w=>w.example)?'<button class="secondary" data-action="clear-demo">Remove example history</button>':''}<button class="secondary" data-action="close">Close</button></div><p class="small-link">Back up regularly. Clearing browser data or changing devices can remove your records.</p>`);}
 function libraryEditor(){showModal(`<h2>Exercise library</h2><div class="history-detail">${state.library.map(e=>`<p class="row"><strong>${esc(e.name)}</strong><span class="sub">${esc(e.group)}</span></p>`).join('')}</div><form id="exercise-form"><label for="new-ex-name">New exercise</label><input id="new-ex-name" required maxlength="80" placeholder="Exercise name"><label for="new-ex-group">Muscle group / category</label><input id="new-ex-group" maxlength="50" placeholder="e.g. Core"><div class="stack"><button class="primary" type="submit">Add exercise</button><button class="secondary" type="button" data-action="settings">Back</button></div></form>`);$('#exercise-form').onsubmit=ev=>{ev.preventDefault();const name=$('#new-ex-name').value.trim(),group=$('#new-ex-group').value.trim()||'Other';if(!name)return;if(state.library.some(e=>e.name.toLowerCase()===name.toLowerCase())){toast('That exercise already exists.');return;}state.library.push({id:uid(),name,group});persist();libraryEditor();toast('Exercise added');};}
 function download(name,contents,mime){const url=URL.createObjectURL(new Blob([contents],{type:mime}));const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 function csv(){const rows=[['date','routine','example','exercise','set','weight_kg','reps','set_type']];sortedHistory().reverse().forEach(w=>w.exercises.forEach(e=>e.sets.forEach((s,i)=>{if(s.done)rows.push([w.date,w.name,w.example?'yes':'no',e.name,i+1,s.weight,s.reps,s.type||'working']);})));download('training-log.csv',rows.map(r=>r.map(x=>'"'+String(x).replace(/^[=+\-@\t\r]/,"'$&").replace(/"/g,'""')+'"').join(',')).join('\r\n'),'text/csv;charset=utf-8');}

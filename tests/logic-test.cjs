@@ -6,7 +6,7 @@ vm.runInContext(source,ctx);
 const js=s=>vm.runInContext(s,ctx);
 (async()=>{
  await js('boot()');
- assert.match(node('#app').innerHTML,/Base/);assert.doesNotMatch(node('#app').innerHTML,/volume|weekly logged external load/i);
+ assert.match(node('#app').innerHTML,/<h1 class="home-tagline">Embrace the Pain<\/h1>/);assert.doesNotMatch(node('#app').innerHTML,/<h1[^>]*>(Base|Home)<\/h1>/);assert.doesNotMatch(node('#app').innerHTML,/volume|weekly logged external load/i);
  assert.match(node('#app').innerHTML,/Example data/);
  assert(js('validBackup(state)'));
  assert(js('state.history.every(w=>w.example)'));
