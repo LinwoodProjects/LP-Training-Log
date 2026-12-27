@@ -1,4 +1,4 @@
-# linwood.training — LP Training Log v0.2.1
+# linwood.training — LP Training Log v0.2.2
 A mobile-first, personal strength-training Progressive Web App. No build system, npm, paid services, analytics, account system, or external API is required.
 
 ## 1. Try it on your Mac first
@@ -71,7 +71,12 @@ When updating the app, change CACHE in sw.js to a new unique version so the new 
 - In an active workout, A1/A2 labels identify group members; tick each exercise in the round before automatic rest starts. Adding/removing sets during the session remains per exercise.
 - Unplanned sessions, session notes, warm-up set markers (tap set number), and editing completed session name, weights, reps or notes. All completed sets including warm-ups continue to contribute to maximum-load metrics; CSV includes a set-type field.
 - Existing database, storage key and backup schema are unchanged; new fields are optional. Use the same hosting URL to retain the browser's records, and export a backup first.
-- This is a development build using SPL03. Set `data-build="release"` in index.html for the SPL02 launch treatment. The splash is dismissed shortly after boot; 450 ms is an implementation choice.
+- This is a development build using SPL03. Set `data-build="release"` in index.html for the SPL02 launch treatment. The splash is dismissed shortly after boot; 1.2 seconds is an implementation choice.
 
 ## 8. Changes in v0.2.1
 - Removed training volume/tonnage calculations and UI from Base, Train, History, Progress and workout completion. Removed weekly volume charts. Session and set counts, individual weights/reps and maximum weight chart remain. Storage key and schema unchanged.
+
+## 9. Changes in v0.2.2
+- Renamed Base navigation to Home; replaced the page heading beneath the date with Embrace the Pain.
+- Increased splash display time from 450 ms to 1.2 seconds after boot for recognition.
+- Added version-qualified JS/CSS URLs to reduce mixed-version caching immediately after deployment. Storage key and schema unchanged.
