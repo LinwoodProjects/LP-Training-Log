@@ -1,4 +1,4 @@
-# Training Log — v0.1
+# linwood.training — LP Training Log v0.2.1
 A mobile-first, personal strength-training Progressive Web App. No build system, npm, paid services, analytics, account system, or external API is required.
 
 ## 1. Try it on your Mac first
@@ -13,11 +13,11 @@ If Python 3 is not already available, you can skip this step and use GitHub Page
 
 ## 2. Put it online for free (GitHub Pages)
 1. Create a free account at https://github.com/signup and verify your email.
-2. On GitHub, choose New repository. Name it `training-log` and choose Public. You can initialise it with a README if useful.
-3. Choose Add file > Upload files. Drag the **contents** of the extracted folder (not the ZIP or outer folder) into GitHub's upload area. Keep the icons folder intact. Confirm that index.html, styles.css, app.js, sw.js, manifest.webmanifest and icons/ are at repository root. The README and tests are optional. No build is required.
+2. On GitHub, choose New repository. Name it `lp-training-log` and choose Public. You can initialise it with a README if useful.
+3. Choose Add file > Upload files. Drag the **contents** of the extracted folder (not the ZIP or outer folder) into GitHub's upload area. Keep the icons and assets folders intact. Confirm that index.html, styles.css, app.js, sw.js, manifest.webmanifest, assets/ and icons/ are at repository root. The README and tests are optional. No build is required.
 4. Commit the files to the main branch.
 5. Open the repository's Settings > Pages. Under Build and deployment, choose Deploy from a branch; select main and /(root); save.
-6. Wait for Pages to finish deploying. The Pages settings page will show the actual website URL, usually https://YOUR-USERNAME.github.io/training-log/. Open that URL on your phone.
+6. Wait for Pages to finish deploying. The Pages settings page will show the actual website URL, usually https://YOUR-USERNAME.github.io/lp-training-log/. Open that URL on your phone.
 7. If it shows 404, check the deployment status under Actions and make sure index.html is at the selected root.
 
 Only upload application source, never a workout backup, CSV export, real personal details or passwords. On GitHub Free the repository and site are publicly visible. The app itself stores workouts locally in each browser.
@@ -30,7 +30,7 @@ Official guides:
 1. Open the published HTTPS address in Safari.
 2. Use Share (or Page Menu > Share), choose Add to Home Screen.
 3. If offered, enable Open as Web App, then tap Add.
-4. Launch Training Log from the Home Screen. Allow it to load once while online.
+4. Launch LP Training from the Home Screen. Allow it to load once while online.
 5. Test offline: turn on Airplane Mode, switch Wi-Fi off, close and reopen the app, and try recording a demo set. Re-enable connectivity afterwards.
 
 The first visit needs internet access. The service worker caches the app shell for later offline use on compatible browsers. Background timer notifications are NOT implemented. A countdown uses a stored deadline so the display can catch up when the app returns to the foreground.
@@ -42,23 +42,36 @@ The first visit needs internet access. The service worker caches the app shell f
 - Tap a routine to preview, edit targets or start it. Three editable starter routines are supplied; the suggested next routine follows the last recorded routine in order. It is not a calendar-based training recommendation.
 - Set weight in kilograms (external load only) and reps. For dumbbells use a consistent convention; the app treats the entered weight as the logged external load and does not automatically double it. For bodyweight-only sets enter 0 kg. Tick a set to record it and start the rest timer.
 - Add/remove sets or exercises mid-session. Finish saves completed sets only. The app remembers an active session after reload.
-- History shows expandable sessions; Progress shows the heaviest completed set and recent session maxima by exercise, plus weekly volume.
+- History shows expandable sessions; Progress shows the heaviest completed set and recent session maxima by exercise.
 - Settings lets you change rest duration, add a custom exercise, export CSV, back up all data as JSON and restore a compatible JSON backup. Restoring replaces all current records.
 - Backup regularly: save the JSON file to your private iCloud Drive or another location you control. CSV is for spreadsheets, not restoring the application.
 
 ## 5. What is in the source
 - index.html: app shell and navigation.
-- styles.css: mobile-first layout, dark charcoal and muted green colours.
+- styles.css: mobile-first layout, approved Stage 06.2 dark instrument UI tokens.
 - app.js: screens, logging, data model, local persistence, backup, charts and timer.
-- manifest.webmanifest and icons/: install metadata and home screen icons.
+- manifest.webmanifest, assets/ and icons/: install metadata and home screen icons.
 - sw.js: versioned offline application shell.
 - tests/logic-test.cjs: dependency-free mocked runtime test; run `node tests/logic-test.cjs` if Node.js is installed.
 
 ## 6. Privacy and limitations
 Workout data is stored in browser IndexedDB, with a localStorage fallback if the database is unavailable. Data is not uploaded by the app. GitHub or any hosting provider can still receive routine web request metadata, such as IP address. The browser may clear local data, or you may lose it when switching device, deleting the web app, opening a different URL, or clearing browser storage. Browser and home screen copies can also have separate storage. Export JSON regularly. Do not use private browsing for real logging. Do not use multiple tabs to edit the same workout concurrently.
 
-This is a prototype, dark mode only. There is no native integration, account sync, notification scheduler, exercise editing/deletion, routine deletion/reordering, or calendar scheduling. The example exercise selection and targets are illustrative, not personalised training prescriptions.
+This is a prototype, dark mode only. There is no native integration, account sync, notification scheduler, exercise library editing/deletion or future workout scheduling. The example exercise selection and targets are illustrative, not personalised training prescriptions.
 
-Verification: JavaScript syntax, manifest and icon paths, and mocked logic tests passed (demo removal, storage fallback, reload, set logging, volume, timer state, previous weights, history, progress, backup validation). Actual browser rendering, IndexedDB, service worker caching and iPhone installation are not yet verified because a working browser was not available in the development workspace. Test those before relying on it for real sessions.
+Verification: JavaScript syntax, manifest and icon paths, and mocked logic tests passed (demo removal, storage fallback, reload, set logging, timer state, previous weights, history, progress, backup validation). Actual browser rendering, IndexedDB, service worker caching and iPhone installation are not yet verified because the Chromium executable is unavailable in the development workspace. Test those before relying on it for real sessions.
 
 When updating the app, change CACHE in sw.js to a new unique version so the new assets are downloaded. Keep a backup before updating.
+
+
+## 7. Changes in v0.2.0
+- Corporate identity and Stage 06.2 interface implementation: see BRAND-IMPLEMENTATION.md.
+- Base weekly calendar and History month navigation; select a date to filter completed records. No future scheduling.
+- Routine editor: ordered exercise list, labelled Sets and Reps, superset letter assignment, optional rest duration, moving exercises, duplication and deletion. Save groups related exercises adjacent. All linked exercises must have matching target rounds and rest settings.
+- In an active workout, A1/A2 labels identify group members; tick each exercise in the round before automatic rest starts. Adding/removing sets during the session remains per exercise.
+- Unplanned sessions, session notes, warm-up set markers (tap set number), and editing completed session name, weights, reps or notes. All completed sets including warm-ups continue to contribute to maximum-load metrics; CSV includes a set-type field.
+- Existing database, storage key and backup schema are unchanged; new fields are optional. Use the same hosting URL to retain the browser's records, and export a backup first.
+- This is a development build using SPL03. Set `data-build="release"` in index.html for the SPL02 launch treatment. The splash is dismissed shortly after boot; 450 ms is an implementation choice.
+
+## 8. Changes in v0.2.1
+- Removed training volume/tonnage calculations and UI from Base, Train, History, Progress and workout completion. Removed weekly volume charts. Session and set counts, individual weights/reps and maximum weight chart remain. Storage key and schema unchanged.
