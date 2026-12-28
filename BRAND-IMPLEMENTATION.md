@@ -1,5 +1,5 @@
 # Linwood Projects / linwood.training
-LP.TRN.001 · VER/0.2.2 · DEVELOPMENT
+LP.TRN.001 · VER/0.2.3 · DEVELOPMENT
 
 ## Approved corporate identity through Stage 06.2
 | Decision | Implementation |
@@ -10,7 +10,7 @@ LP.TRN.001 · VER/0.2.2 · DEVELOPMENT
 | Naming and hierarchy | Branded house Linwood Projects; product wordmark linwood.training; descriptive app name LP Training Log; LP.TRN.001; semantic version. |
 | Stage 4 | Technical markings restrained to product/version and functional metadata; outline navigation icons; no gaming aesthetic, cosplay or decorative skulls. |
 | Stage 5 | Shared master identity, product code and naming retained. |
-| Stage 06.1 | A01 install icon based on retrieved 04E.2 artwork; SPL02 release launch (monogram, wordmark, Embrace the Pain), SPL03 development adds LP.TRN.001, VER/0.2.2 and DEVELOPMENT. |
+| Stage 06.1 | A01 install icon based on retrieved 04E.2 artwork; SPL02 release launch (monogram, wordmark, Embrace the Pain), SPL03 development adds LP.TRN.001, VER/0.2.3 and DEVELOPMENT. |
 | Stage 06.2 UI01–UI08 | Dark data-led interface; clear controls; typography hierarchy; numerical active workout, finish and timer; ordered routine editing and superset linkage; numerical history/progress; reusable design tokens; no gamification. |
 
 ## Colour tokens
@@ -34,3 +34,5 @@ LP.TRN.001 · VER/0.2.2 · DEVELOPMENT
 - No hosting, accounts, sync or telemetry added. GitHub Pages repo name remains lp-training-log. Existing data key retained.
 
 - v0.2.2: Home navigation restored; the dashboard repeats Embrace the Pain beneath the date.
+
+- v0.2.3: Operational feedback only. Rest Complete uses signal red (#EF6060 on #321917) exclusively for timer completion, no flashing or animation. Existing palette and approved master logo retained.
