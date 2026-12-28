@@ -1,4 +1,4 @@
-# linwood.training — LP Training Log v0.2.2
+# linwood.training — LP Training Log v0.2.3
 A mobile-first, personal strength-training Progressive Web App. No build system, npm, paid services, analytics, account system, or external API is required.
 
 ## 1. Try it on your Mac first
@@ -40,7 +40,7 @@ The first visit needs internet access. The service worker caches the app shell f
 - Start a workout and choose either Remove examples & start for real training or Try a demo workout for practice.
 - Alternatively, use Remove on the example banner or Settings to delete the examples. Demo workouts are marked as examples too.
 - Tap a routine to preview, edit targets or start it. Three editable starter routines are supplied; the suggested next routine follows the last recorded routine in order. It is not a calendar-based training recommendation.
-- Set weight in kilograms (external load only) and reps. For dumbbells use a consistent convention; the app treats the entered weight as the logged external load and does not automatically double it. For bodyweight-only sets enter 0 kg. Tick a set to record it and start the rest timer.
+- Enter reps first, then weight in kilograms (external load only). For dumbbells use a consistent convention; the app treats the entered weight as the logged external load and does not automatically double it. For bodyweight-only sets enter 0 kg. Tick a set to record it and start the rest timer.
 - Add/remove sets or exercises mid-session. Finish saves completed sets only. The app remembers an active session after reload.
 - History shows expandable sessions; Progress shows the heaviest completed set and recent session maxima by exercise.
 - Settings lets you change rest duration, add a custom exercise, export CSV, back up all data as JSON and restore a compatible JSON backup. Restoring replaces all current records.
@@ -57,9 +57,9 @@ The first visit needs internet access. The service worker caches the app shell f
 ## 6. Privacy and limitations
 Workout data is stored in browser IndexedDB, with a localStorage fallback if the database is unavailable. Data is not uploaded by the app. GitHub or any hosting provider can still receive routine web request metadata, such as IP address. The browser may clear local data, or you may lose it when switching device, deleting the web app, opening a different URL, or clearing browser storage. Browser and home screen copies can also have separate storage. Export JSON regularly. Do not use private browsing for real logging. Do not use multiple tabs to edit the same workout concurrently.
 
-This is a prototype, dark mode only. There is no native integration, account sync, notification scheduler, exercise library editing/deletion or future workout scheduling. The example exercise selection and targets are illustrative, not personalised training prescriptions.
+This is a prototype, dark mode only. There is no native integration, account sync, notification scheduler, exercise renaming or future workout scheduling. The example exercise selection and targets are illustrative, not personalised training prescriptions.
 
-Verification: JavaScript syntax, manifest and icon paths, and mocked logic tests passed (demo removal, storage fallback, reload, set logging, timer state, previous weights, history, progress, backup validation). Actual browser rendering, IndexedDB, service worker caching and iPhone installation are not yet verified because the Chromium executable is unavailable in the development workspace. Test those before relying on it for real sessions.
+Verification: JavaScript syntax, manifest and icon paths, and mocked logic tests passed (demo removal, storage fallback, reload, set logging, timer state, previous weights, history, progress, backup validation). v0.2.2 was verified in the live browser and on iPhone. v0.2.3 requires iPhone verification; the local Chromium executable is unavailable.
 
 When updating the app, change CACHE in sw.js to a new unique version so the new assets are downloaded. Keep a backup before updating.
 
@@ -67,7 +67,7 @@ When updating the app, change CACHE in sw.js to a new unique version so the new 
 ## 7. Changes in v0.2.0
 - Corporate identity and Stage 06.2 interface implementation: see BRAND-IMPLEMENTATION.md.
 - Base weekly calendar and History month navigation; select a date to filter completed records. No future scheduling.
-- Routine editor: ordered exercise list, labelled Sets and Reps, superset letter assignment, optional rest duration, moving exercises, duplication and deletion. Save groups related exercises adjacent. All linked exercises must have matching target rounds and rest settings.
+- Routine editor: ordered exercise list, labelled Sets and Reps, explicit exercise selection for supersets, optional rest duration, moving exercises, duplication and deletion. Save groups related exercises adjacent. All linked exercises must have matching target rounds and rest settings.
 - In an active workout, A1/A2 labels identify group members; tick each exercise in the round before automatic rest starts. Adding/removing sets during the session remains per exercise.
 - Unplanned sessions, session notes, warm-up set markers (tap set number), and editing completed session name, weights, reps or notes. All completed sets including warm-ups continue to contribute to maximum-load metrics; CSV includes a set-type field.
 - Existing database, storage key and backup schema are unchanged; new fields are optional. Use the same hosting URL to retain the browser's records, and export a backup first.
@@ -80,3 +80,11 @@ When updating the app, change CACHE in sw.js to a new unique version so the new 
 - Renamed Base navigation to Home; replaced the page heading beneath the date with Embrace the Pain.
 - Increased splash display time from 450 ms to 1.2 seconds after boot for recognition.
 - Added version-qualified JS/CSS URLs to reduce mixed-version caching immediately after deployment. Storage key and schema unchanged.
+
+## 10. Changes in v0.2.3 — Operational testing fixes
+- Exercise library: confirmed deletion removes an exercise from future routines; empty routines are removed with an explicit warning. Active workouts and previously recorded workouts (including progress records) are retained.
+- Routine editing: Create superset, check exercises, then Link exercises. Linked exercises must have matching sets and rest. Unlink releases members; legacy letter groups still work internally.
+- Rest timer: conditional fixed bottom dock above navigation, with safe-area padding. Red Rest Complete remains until dismissed or replaced by a new countdown; no background notifications added.
+- Logging: Reps before kg in workout and history editor; previous set reference shown as reps × kg.
+- Existing storage key/schema retained. Older v0.2.2 backups remain valid. Export a current backup before deployment.
+- Local logic regressions passed. Optional mobile-size Playwright browser test included (requires a working Chromium); local browser execution was blocked by missing executable.
