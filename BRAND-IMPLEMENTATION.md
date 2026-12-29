@@ -1,5 +1,5 @@
 # Linwood Projects / linwood.training
-LP.TRN.001 · VER/0.2.3 · DEVELOPMENT
+LP.TRN.001 · VER/0.3.0 · OPERATIONAL TEST
 
 ## Approved corporate identity through Stage 06.2
 | Decision | Implementation |
@@ -36,3 +36,17 @@ LP.TRN.001 · VER/0.2.3 · DEVELOPMENT
 - v0.2.2: Home navigation restored; the dashboard repeats Embrace the Pain beneath the date.
 
 - v0.2.3: Operational feedback only. Rest Complete uses signal red (#EF6060 on #321917) exclusively for timer completion, no flashing or animation. Existing palette and approved master logo retained.
+
+- v0.3.0-dev.1: Habits development module uses Carbon Black, Chalk White, NVG Green, restrained technical typography and native outline navigation iconography. Layout is a consolidated operational habit log, not a replica of any commercial habit app. Corporate identity remains unchanged; new module/layout awaiting approval.
+
+- v0.3.0-dev.2: Compact single-row habit log, numbered month ledger under History, NVG Green for completed dates and Gunmetal dashed for unscheduled dates; no copying of commercial interface, no new brand colours.
+
+- v0.3.0-dev.3: LP four-corner motif on daily completion controls; NVG Green active and Gunmetal/grey inactive. Centred weekday marks with solid muted borders; number-free monthly habit overview. Operational branding remains unchanged.
+
+- v0.3.0-dev.4: Recording navigation grouped (Train, Habits), followed by reflection (History, Progress); Home habit status integrated into the weekly summary. No new visual tokens.
+
+- v0.3.0-dev.5: Mobile habit editor lifted 24px to improve clearance above the native iOS AutoFill strip. No change to brand or other dialog positions.
+
+- v0.3.0-dev.6: Daily discipline eyebrow aligns the Habit Log heading with Training and History using the approved muted uppercase text style.
+
+- v0.3.0: Approved dev.6 design integrated into operational testing; existing development-style launch retained with OPERATIONAL TEST identification. No new brand tokens.

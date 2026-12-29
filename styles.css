@@ -82,3 +82,111 @@ dialog .superset-choice{display:flex;align-items:center;gap:8px;min-height:44px;
 .set-number{min-height:48px;padding:0;font-weight:700;border-radius:4px}
 
 
+/* Habit module: consistent with approved Linwood panel system */
+.tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
+.habit-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.habit-heading h1{overflow-wrap:anywhere;margin:0}
+.habit-add{width:auto;white-space:nowrap;flex:none;padding-inline:14px}
+.habit-overview{border-top:2px solid var(--accent)}
+.habit-score{font-size:clamp(32px,8vw,44px);letter-spacing:-1.7px;line-height:1.1;display:block;margin:8px 0 4px}
+.habit-score span{font-size:.55em;color:var(--muted);letter-spacing:0}
+.habit-summary-bar{height:8px;max-width:128px;flex:1;background:var(--line);overflow:hidden}
+.habit-summary-bar span{display:block;background:var(--accent);height:100%}
+.habit-list{border:1px solid var(--line);border-radius:var(--card-radius);background:var(--surface);overflow:hidden}
+.habit-row{padding:12px 14px;border-left:3px solid transparent}
+.habit-row:not(:last-child){border-bottom:1px solid var(--line)}
+.habit-row.habit-logged{border-left-color:var(--accent)}
+.habit-main{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.habit-detail-button{flex:1;text-align:left;padding:5px 0;min-height:48px;min-width:0}
+.habit-detail-button strong{display:block;font-size:16px;overflow-wrap:anywhere}
+.habit-detail-button span{display:block}
+.habit-check{width:48px;height:48px;flex:none;border-radius:4px;border:1px solid var(--line);background:var(--bg);font-size:25px;color:var(--accent)}
+.habit-check.checked{color:var(--ink);background:var(--accent);border-color:var(--accent)}
+.habit-week{display:flex;align-items:center;gap:4px;margin-top:12px}
+.habit-week-caption{font-size:9px;color:var(--muted);margin-right:4px;letter-spacing:.3px}
+.habit-mark{width:12px;height:12px;border:1px solid var(--line);background:transparent;display:inline-block;flex:none;border-radius:2px}
+.habit-mark.logged{background:var(--accent);border-color:var(--accent)}
+.habit-mark.pending{background:var(--raised)}
+.habit-mark.unavailable{border-style:dashed}
+.habit-mark.today{outline:1px solid var(--text);outline-offset:1px}
+.habit-streak{margin-left:auto;color:var(--muted);font-size:11px;white-space:nowrap}
+.habit-stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.habit-stat-grid>div:not(:first-child){border-left:1px solid var(--line);padding-left:8px}
+.habit-stat-grid b{display:block;font-size:24px;letter-spacing:-.5px}
+.habit-stat-grid span{display:block;color:var(--muted);font-size:11px}
+.habit-back{padding-left:0}
+.habit-legend{display:flex;align-items:center;gap:6px;margin:12px 0 6px}
+.habit-legend .habit-mark:nth-of-type(2){margin-left:8px}
+@media(max-width:360px){.habit-row{padding:10px 8px}.habit-week{gap:3px}.habit-mark{width:10px;height:10px}.habit-week-caption{display:none}.habit-stat-grid b{font-size:20px}}
+/* Dev.2: three-column habit log, one compact action, monthly history ledger. */
+.habit-list-head{margin-top:12px}
+.habit-row{display:grid;grid-template-columns:minmax(0,1fr) max-content 48px;gap:12px;align-items:center;padding:12px 10px 12px 12px;min-height:74px}
+.habit-detail-button{width:100%;min-width:0;overflow:hidden}
+.habit-detail-button strong{font-size:15px;line-height:1.2}
+.habit-detail-button .sub{font-size:11px;margin-top:4px}
+.habit-week{display:grid;grid-template-columns:repeat(7,18px);gap:4px;margin:0}
+.habit-week-day{display:grid;justify-items:center;gap:4px}
+.habit-day-label{font-size:10px;line-height:1.1;text-align:center;color:var(--muted)}
+.habit-week .habit-mark{width:18px;height:18px;border-radius:2px}
+.habit-mark.off,.habit-month-cell.off{background:transparent;border:1px dashed var(--line)}
+.habit-mark.unavailable,.habit-month-cell.unavailable{background:transparent;border-color:var(--line);opacity:.55}
+.habit-check:not(.checked):not(:disabled){color:var(--muted)}
+.habit-reorder-row{grid-template-columns:minmax(0,1fr) auto}
+.habit-reorder-actions .secondary{width:44px;min-height:44px;padding:4px}
+.habit-schedule-heading label{margin:0}
+.habit-weekday-picker{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+dialog .habit-weekday-choice{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:58px;gap:5px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--text);font-size:11px;cursor:pointer}
+.habit-weekday-choice:has(:checked){border-color:var(--accent);color:var(--accent)}
+.habit-weekday-choice input{width:20px;height:20px;min-height:20px;margin:0;padding:0;accent-color:var(--accent)}
+.habit-history{padding:14px}
+.habit-history-heading{margin-bottom:12px}
+.habit-history-table{border-top:1px solid var(--line)}
+.habit-history-row,.habit-history-header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,160px);align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:10px 0}
+.habit-history-header{padding:8px 0}
+.habit-month-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.habit-month-cell,.habit-month-blank{aspect-ratio:1;min-width:0}
+.habit-month-cell{display:grid;place-items:center;font-size:9px;font-weight:700;border:1px solid var(--line);border-radius:2px;color:var(--muted);background:var(--raised)}
+.habit-month-cell.logged{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+.habit-month-cell.today{outline:1px solid var(--text);outline-offset:1px}
+.habit-history-legend{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;margin:12px 0 6px;font-size:10px}
+.habit-history-legend .habit-mark{margin-left:6px}
+.habit-history-legend .habit-mark:first-child{margin-left:0}
+.habit-off{border-style:dashed;background:transparent}
+@media(max-width:400px){.habit-row{gap:8px;padding:10px 8px}.habit-week{grid-template-columns:repeat(7,15px);gap:3px}.habit-week .habit-mark{width:15px;height:15px}.habit-history-row,.habit-history-header{grid-template-columns:minmax(0,1fr) 146px;gap:8px}}
+@media(max-width:350px){.habit-row{gap:6px;grid-template-columns:minmax(0,1fr) max-content 44px}.habit-check{width:44px;height:44px}.habit-week{grid-template-columns:repeat(7,13px);gap:3px}.habit-week .habit-mark{width:13px;height:13px}.habit-detail-button strong{font-size:13px}.habit-reorder-row{grid-template-columns:minmax(0,1fr) auto}.habit-history-row,.habit-history-header{grid-template-columns:minmax(0,1fr) 132px}.habit-month-cell{font-size:8px}.habit-weekday-picker{gap:2px}}
+/* Dev.3: centred completion cells and corporate corner surrounds. */
+.habit-list-head{margin:0 0 8px}
+.habit-row{grid-template-columns:minmax(0,1fr) max-content minmax(0,1fr);padding-inline:12px;gap:10px}
+.habit-week{justify-self:center}
+.habit-reorder-row{grid-template-columns:minmax(0,1fr) auto}
+.habit-check{position:relative;justify-self:end;display:grid;place-items:center;padding:6px;border:0;border-radius:0;background:none;color:var(--muted)}
+.habit-check-corners{position:absolute;inset:0;width:100%;height:100%;color:var(--accent);stroke-width:2;stroke-linecap:square;stroke-linejoin:miter;pointer-events:none}
+.habit-check-glyph{display:grid;place-items:center;width:100%;height:100%;line-height:1;background:var(--bg);font-weight:700;font-size:23px;border-radius:2px}
+.habit-check.checked{background:none;color:var(--ink);border:0}
+.habit-check.checked .habit-check-glyph{background:var(--accent);color:var(--ink)}
+.habit-check:disabled{opacity:1;color:var(--muted)}
+.habit-check:disabled .habit-check-corners{color:var(--muted)}
+.habit-check:disabled .habit-check-glyph{background:var(--line)}
+.habit-mark.pending,.habit-month-cell.pending{background:var(--bg);border:1px solid var(--line)}
+.habit-mark.off,.habit-month-cell.off{background:var(--line);border:1px solid var(--line)}
+.habit-mark.unavailable,.habit-month-cell.unavailable{background:var(--bg);border:1px solid var(--line);opacity:.55}
+.habit-off{background:var(--line);border:1px solid var(--line);opacity:1;color:var(--muted)}
+.habit-month-cell{font-size:0}
+@media(max-width:400px){.habit-row{gap:7px;padding-inline:8px}}
+@media(max-width:350px){.habit-row{gap:5px;padding-inline:8px}.habit-detail-button .sub{font-size:10px}.habit-reorder-row{grid-template-columns:minmax(0,1fr) auto}}
+
+/* Dev.4: modest rightward bias for the weekday grid and integrated Home summary. */
+.habit-row:not(.habit-reorder-row){grid-template-columns:minmax(0,1.12fr) max-content minmax(48px,.88fr)}
+@media(max-width:350px){.habit-row:not(.habit-reorder-row){grid-template-columns:minmax(0,1.12fr) max-content minmax(44px,.88fr)}}
+.habit-home-summary{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:44px;text-align:left;margin-top:12px;padding:8px 0 0;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.habit-home-summary strong{color:var(--text)}
+.habit-home-summary .arrow{color:var(--accent);font-size:20px;line-height:1;flex:none}
+
+/* Dev.5: lift the habit editor by half a 48px action button on mobile. */
+@media (max-width:640px){
+ dialog.habit-editor-dialog{max-height:min(90dvh,calc(100dvh - 64px));transform:translateY(-24px)}
+}
+
+/* Dev.6: align Habit Log title with the other page headings. */
+.habit-heading{align-items:flex-start}
+.habit-heading>.habit-add{align-self:center}

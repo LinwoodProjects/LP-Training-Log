@@ -1,4 +1,7 @@
-# linwood.training — LP Training Log v0.2.3
+> **OPERATIONAL TEST BUILD — v0.3.0**
+> Upgrade the existing LP-Training-Log repository at the same URL. Export a fresh JSON backup before deployment. The operational storage key and database are unchanged, and existing records are retained. The Habit Log starts empty; separate development-app data is not imported.
+
+# linwood.training — LP Training Log v0.3.0
 A mobile-first, personal strength-training Progressive Web App. No build system, npm, paid services, analytics, account system, or external API is required.
 
 ## 1. Try it on your Mac first
@@ -88,3 +91,57 @@ When updating the app, change CACHE in sw.js to a new unique version so the new 
 - Logging: Reps before kg in workout and history editor; previous set reference shown as reps × kg.
 - Existing storage key/schema retained. Older v0.2.2 backups remain valid. Export a current backup before deployment.
 - Local logic regressions passed. Optional mobile-size Playwright browser test included (requires a working Chromium); local browser execution was blocked by missing executable.
+
+## 11. Habit tracker prototype — v0.3.0-dev.1
+
+**Scope:** habits are separate from training sessions but use the same local data model and combined JSON backup format. A new Habits tab sits alongside the existing four tabs. Home adds a compact total of habits logged today.
+
+- Create a named habit with a daily or flexible weekly target (1–7 distinct completed days). A weekly target accepts any days during a Monday–Sunday week. Each habit has one completion per day. No automatic workout linkage.
+- Log/undo from the habit list. Tap a name for an editable monthly calendar showing previous check-ins, current streak, and lifetime logged days. Future dates are disabled; records cannot predate the habit start date.
+- Daily streaks count consecutive logged days, weekly streaks count consecutive target-achieving weeks. The current unfinished day/week does not break a streak until the period ends. A changed goal is used when calculating past streaks; goal-version history is not yet implemented.
+- Archive rather than delete to retain history; archived logs are read-only until restored.
+- The JSON backup is additive: legacy training-only backups validate and do not overwrite existing habit data when restored into this build. A full backup containing habits replaces the habit records as well. CSV remains workout-only.
+- Actual source starts with no habits; a standalone preview contains clearly labelled fictional example habits, and uses its own storage namespace.
+- Existing exercise logic and styling unchanged except the fifth navigation tab, Home habit summary, backup compatibility, development identity and isolated storage. No deployment to GitHub; v0.2.3 remains the operational baseline.
+- Not implemented yet: reminders or notifications, specific weekdays, multiple completions per day, numerical targets, calendar/year reporting beyond the monthly detail and streak summaries.
+
+Verification: mocked regression suite passes for existing training features and new habit functionality. Browser/iPhone visual verification remains pending; Chromium executable missing in workspace.
+
+## 12. Habit tracker refinement — v0.3.0-dev.2
+
+- Compact log: name and weekly completion count left, weekday marks central, one-tap completion/undo right. Large daily tracker removed; Home uses a single compact status line.
+- Reorder mode exposes up/down controls, with order retained across reload and used in History.
+- New and edited habits choose individual weekdays using checkboxes. Selected weekdays drive eligible dates and streaks; unscheduled days are neither required nor missed. Previously logged dates remain available even when schedules change. Previously flexible weekly habits retain their original target until explicitly edited; the editor does not assume weekdays on their behalf. Past planned/missed states and streaks use the current weekday schedule (no schedule-version history yet).
+- History: one monthly habit ledger immediately beneath exercise calendar, matching its selected month. Day-number cells show logged, not logged, unscheduled or future dates. Month summary remains visible without horizontal scrolling. Tap habit name to open its editable calendar in the selected month. Archived habits with completions that month remain in History.
+- Progress unchanged; habit analytics deferred. Approved branding unchanged. Developer namespace remains isolated from operational v0.2.3.
+- Regression tests pass, including weekday eligibility, reorder persistence, linked month navigation, legacy backups and unchanged training functionality. Real browser/iPhone visual testing is pending.
+
+## 13. Habit tracker visual refinement — v0.3.0-dev.3
+
+- Single Habit Log heading; Habits remains the navigation label. Weekly grid centred with muted solid outlines and Gunmetal-filled unscheduled days.
+- Daily completion control uses NVG Green LP corner brackets; unscheduled controls use grey and remain disabled.
+- Monthly History overview uses unnumbered cells with date/status labels; editable detail calendar retains date numbers.
+- No changes to storage schema, scheduling, logging or training functionality. Isolated development namespace retained.
+
+## 14. iPhone verification refinements — v0.3.0-dev.4
+
+- Weekday tracking cells nudged right while preserving check control width and narrow-screen layout.
+- Navigation: Home, Train, Habits, History, Progress.
+- Habits summary integrated under Sessions and Sets logged in the Home This week card; tap the row to open Habit Log.
+- Existing development storage identifiers remain unchanged so upgrading the development app preserves data. Operational app untouched.
+
+## 15. iPhone habit editor clearance — v0.3.0-dev.5
+
+- On narrow screens, New/Edit Habit dialog is lifted 24px (half the minimum Save habit button height), with scrollable height capped for small screens. Other dialogs retain their position.
+- This is a CSS positioning adjustment, not a guarantee against all native iOS keyboard or AutoFill overlays. Verify on the iPhone. Development storage remains unchanged.
+
+## 16. Habit Log heading — v0.3.0-dev.6
+
+- Daily discipline eyebrow uses the existing muted uppercase treatment above Habit Log, matching the primary title height on Train and History. No changes to data or logging.
+
+## 17. Operational integration — v0.3.0
+
+- Approved dev.6 interface and habit module promoted to the operational app. The original operational IndexedDB database and localStorage key are retained; the upgrade only adds an empty habits array to existing v0.2.3 records. No development habit data is imported.
+- LocalStorage fallback is recovered into IndexedDB when the original database is empty. Separate development records and caches are untouched. The operational service worker uses a new cache and its own cache lookups.
+- Existing routines, workout history, custom exercise library, rest settings and active workout are preserved. Full JSON backup includes both workout and habit records; legacy training-only restore retains any existing habits.
+- Regression and migration tests: node tests/logic-test.cjs and node tests/migration-test.cjs. Visual/device verification is required on the actual iPhone. Schedule history and adherence reporting remain future work.
