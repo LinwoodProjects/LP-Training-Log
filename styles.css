@@ -1,7 +1,7 @@
 :root {
  color-scheme:dark;
  --bg:#101010; --surface:#191B1C; --raised:#232628; --line:#34383B;
- --text:#F2F1ED; --muted:#858B8E; --olive:#505545; --accent:#7CFF4F; --ion:#38D9FF;
+ --text:#F2F1ED; --muted:#858B8E; --olive:#505545; --accent:#7CFF4F; --ion:#38D9FF; --bronze:#F5A142;
  --ink:#101010; --danger:#F0A5A1; --space:4px; --control-radius:4px; --card-radius:8px;
  font-family:Helvetica,Arial,sans-serif; font-synthesis:none; font-variant-numeric:tabular-nums;
 }
@@ -190,3 +190,7 @@ dialog .habit-weekday-choice{margin:0;display:flex;flex-direction:column;align-i
 /* Dev.6: align Habit Log title with the other page headings. */
 .habit-heading{align-items:flex-start}
 .habit-heading>.habit-add{align-self:center}
+
+/* Temporary exercise-library shortcuts — v0.3.1 operational test. */
+.dev-library-link{background:var(--bronze);border-color:var(--bronze);color:var(--ink);margin-top:16px}
+.dev-library-link:focus-visible{outline-color:var(--bronze)}
