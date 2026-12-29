@@ -6,6 +6,12 @@ vm.runInContext(source,ctx);
 const js=s=>vm.runInContext(s,ctx);
 (async()=>{
  await js('boot()');
+ const html=fs.readFileSync(require('node:path').join(__dirname,'../index.html'),'utf8');
+ assert.deepEqual([...html.matchAll(/<button data-tab="([^"]+)"/g)].map(m=>m[1]),['home','train','habits','history','progress']);
+ assert.match(node('#app').innerHTML,/Sets logged<\/span><\/div><\/div><button class="habit-home-summary" data-tab="habits"/);
+ assert.match(node('#app').innerHTML,/Set up your habits/);
+ assert.doesNotMatch(node('#app').innerHTML,/class="card habit-home"/);
+ 
  assert.match(node('#app').innerHTML,/<h1 class="home-tagline">Embrace the Pain<\/h1>/);assert.doesNotMatch(node('#app').innerHTML,/<h1[^>]*>(Base|Home)<\/h1>/);assert.doesNotMatch(node('#app').innerHTML,/volume|weekly logged external load/i);
  assert.match(node('#app').innerHTML,/Example data/);
  assert(js('validBackup(state)'));
@@ -62,6 +68,59 @@ const js=s=>vm.runInContext(s,ctx);
  assert(js('state.routines.every(r=>r.exercises.every(e=>e.id!=="bench"))'));assert(js('validBackup(state)'));
  js('go("progress");selectedExercise="bench";render()');assert.match(node('#app').innerHTML,/Barbell bench press \(removed\)/);assert.match(node('#app').innerHTML,/42.5 kg/);
  assert(js('validBackup({...state,library:[],routines:[]})'));
+ // Habit module: daily check, weekly goals, calendar, archival, and legacy backup compatibility.
+ const trainingSnapshot=js('JSON.stringify(state.history)');
+ assert(js('validBackup({...state,habits:undefined})'));
+ js('go("habits")');assert.match(node('#app').innerHTML,/No habits yet/);
+ await click('habit-new');node('#habit-name').value='Morning yoga';for(let i=0;i<7;i++)node('#habit-weekday-'+i).checked=true;node('#habit-start').value=js('localDate(shift(new Date(),-7))');
+ node('#habit-form').onsubmit({preventDefault(){}});assert.equal(js('state.habits.length'),1);
+ const hid=js('state.habits[0].id');
+ js('go("home")');assert.match(node('#app').innerHTML,/0 of 1 scheduled for today/);js('go("habits")');
+ const t=js('todayKey()');const y=js('localDate(shift(new Date(),-1))');const future=js('localDate(shift(new Date(),1))');
+ await click('habit-today',{id:hid});assert(js('state.habits[0].days.includes(todayKey())'));assert.match(node('#app').innerHTML,/habit-logged/);
+ js('go("home")');assert.match(node('#app').innerHTML,/1 of 1 scheduled for today/);js('go("habits")');
+ 
+ await click('habit-today',{id:hid});assert.equal(js('state.habits[0].days.length'),0);
+ await click('habit-view',{id:hid});await click('habit-day',{id:hid,date:y});await click('habit-day',{id:hid,date:t});
+ assert.equal(js('streak(state.habits[0])'),2);
+ await click('habit-day',{id:hid,date:future});assert.equal(js('state.habits[0].days.length'),2);
+ assert.match(node('#app').innerHTML,/Logged days/);
+ await click('habit-archive',{id:hid});assert.match(node('#modal-content').innerHTML,/retains all recorded completions/);
+ await click('habit-archive-confirm',{id:hid});assert(js('state.habits[0].archived'));assert.equal(js('state.habits[0].days.length'),2);
+ await click('habit-unarchive',{id:hid});assert.equal(js('state.habits[0].archived'),false);
+ const modalClasses=new Set();
+ node('#modal').classList.toggle=(name,on)=>{if(on)modalClasses.add(name);else modalClasses.delete(name);};
+ js('habitEditor()');assert(modalClasses.has('habit-editor-dialog'));
+ js('showModal("Other dialog")');assert(!modalClasses.has('habit-editor-dialog'));
+ js('habitEditor()');assert(modalClasses.has('habit-editor-dialog'));
+ node('#habit-name').value='Strength training';for(let i=0;i<7;i++)node('#habit-weekday-'+i).checked=[0,2,4].includes(i);node('#habit-start').value=js('localDate(shift(new Date(),-14))');node('#habit-form').onsubmit({preventDefault(){}});
+ assert.equal(js('state.habits[1].target'),3);assert.equal(js('state.habits[1].frequency'),'scheduled');
+ assert.equal(js('JSON.stringify(state.habits[1].weekdays)'),'[0,2,4]');
+ const strength=js('state.habits[1].id'), offDay=js('weekDays(shift(new Date(),-7))[1]');
+ assert.equal(js('toggleHabit('+JSON.stringify(strength)+','+JSON.stringify(offDay)+')'),false);
+ js('state.habits[1].days=weekDays(shift(new Date(),-7)).filter(k=>scheduledOn(state.habits[1],k))');assert.equal(js('streak(state.habits[1],shift(monday(new Date()),-1))'),3);
+ // Legacy flexible goals are still accepted and retained until edited.
+ assert(js('validHabits([{...state.habits[1],frequency:"weekly"}])'));
+ await click('habit-back');await click('habit-reorder');assert.match(node('#app').innerHTML,/Move Strength training up/);
+ await click('habit-up',{id:strength});assert.equal(js('state.habits[0].id'),strength);
+ await click('habit-reorder');assert.doesNotMatch(node('#app').innerHTML,/Habit goals met|habit-overview/);
+ assert.match(node('#app').innerHTML,/<p class="eyebrow">Daily discipline<\/p><h1>Habit Log<\/h1>/);
+ assert.doesNotMatch(node('#app').innerHTML,/<h2[^>]*>Habit Log|<h1[^>]*>Habits<\/h1>/);
+ assert.match(node('#app').innerHTML,/habit-check-corners/);
+ assert.match(node('#app').innerHTML,/habit-mark off/);
+
+ js('monthOffset=0;go("history")');assert.match(node('#app').innerHTML,/Habit history/);assert.match(node('#app').innerHTML,/habit-month-cell/);
+ assert.doesNotMatch(node('#app').innerHTML,/<span class="habit-month-cell[^"]*"[^>]*>\d+<\/span>/);
+ assert.match(node('#app').innerHTML,/<span class="habit-month-cell[^"]*"[^>]*aria-label="[^"]+"[^>]*><\/span>/);
+
+ assert(node('#app').innerHTML.indexOf('Habit history')>node('#app').innerHTML.indexOf('month-grid'));
+ await click('habit-history-view',{id:strength});assert.equal(js('tab'),'habits');assert.match(node('#app').innerHTML,/‹ History/);assert.match(node('#app').innerHTML,/data-action="habit-day"[^>]*>\d+<\/button>/);
+ await click('habit-back');assert.equal(js('tab'),'history');
+ await click('calendar-prev');assert.equal(js('monthOffset'),-1);assert.match(node('#app').innerHTML,/Habit history/);
+ assert(js('validBackup(state)'));assert(!js('validBackup({...state,habits:[{...state.habits[0],target:0}]})'));
+ assert.equal(js('JSON.stringify(state.history)'),trainingSnapshot);
+ await js('persist()');js('state=null');await js('boot()');assert.equal(js('state.habits.length'),2);assert.equal(js('state.habits.find(h=>h.name==="Morning yoga").days.length'),2);assert.equal(js('state.habits[0].id'),strength);
+ console.log('PASS: habit creation, weekday eligibility, streaks over scheduled days, reorder persistence, synced history month, archive/restore, backward-compatible backups and reload.');
  console.log('PASS: exercise deletion preserves history and progress; active timer completion and dismissal.');
  console.log('PASS: calendar selection, superset labels and round rest, warm-up type, routine duplication/deletion, unplanned workout, backup compatibility.');
  console.log('PASS: demo isolation, localStorage fallback, saved state reload, set completion, timer, set addition, history, progress, previous weights, backup validation, discard, HTML escaping.');
