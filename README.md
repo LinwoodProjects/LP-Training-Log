@@ -1,7 +1,7 @@
-> **OPERATIONAL TEST BUILD — v0.3.0**
+> **OPERATIONAL TEST BUILD — v0.3.1**
 > Upgrade the existing LP-Training-Log repository at the same URL. Export a fresh JSON backup before deployment. The operational storage key and database are unchanged, and existing records are retained. The Habit Log starts empty; separate development-app data is not imported.
 
-# linwood.training — LP Training Log v0.3.0
+# linwood.training — LP Training Log v0.3.1
 A mobile-first, personal strength-training Progressive Web App. No build system, npm, paid services, analytics, account system, or external API is required.
 
 ## 1. Try it on your Mac first
@@ -145,3 +145,9 @@ Verification: mocked regression suite passes for existing training features and 
 - LocalStorage fallback is recovered into IndexedDB when the original database is empty. Separate development records and caches are untouched. The operational service worker uses a new cache and its own cache lookups.
 - Existing routines, workout history, custom exercise library, rest settings and active workout are preserved. Full JSON backup includes both workout and habit records; legacy training-only restore retains any existing habits.
 - Regression and migration tests: node tests/logic-test.cjs and node tests/migration-test.cjs. Visual/device verification is required on the actual iPhone. Schedule history and adherence reporting remain future work.
+
+## 18. Temporary library access — v0.3.1
+
+- Bright Bronze (#F5A142) Exercise library shortcuts at the bottom of Train and New/Edit routine. Settings access remains unchanged.
+- Returning from the library restores the unsaved routine draft and refreshes available exercises. Explicit library deletion still affects future routines; history and active workout are retained. If the saved routine loses its last exercise, the in-progress draft becomes a new routine.
+- Existing local data identifiers, schema and permissions are unchanged. Export a fresh combined JSON backup before updating the operational app.

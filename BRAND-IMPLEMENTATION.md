@@ -1,5 +1,5 @@
 # Linwood Projects / linwood.training
-LP.TRN.001 · VER/0.3.0 · OPERATIONAL TEST
+LP.TRN.001 · VER/0.3.1 · OPERATIONAL TEST
 
 ## Approved corporate identity through Stage 06.2
 | Decision | Implementation |
@@ -50,3 +50,5 @@ LP.TRN.001 · VER/0.3.0 · OPERATIONAL TEST
 - v0.3.0-dev.6: Daily discipline eyebrow aligns the Habit Log heading with Training and History using the approved muted uppercase text style.
 
 - v0.3.0: Approved dev.6 design integrated into operational testing; existing development-style launch retained with OPERATIONAL TEST identification. No new brand tokens.
+
+Temporary v0.3.1 operational-test library shortcuts use Bright Bronze (#F5A142); this does not alter the approved primary NVG Green palette.
